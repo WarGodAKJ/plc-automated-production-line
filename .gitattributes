@@ -1,0 +1,7 @@
+*.project binary
+*.xml -text
+*.mp4 binary
+*.png binary
+*.gif binary
+*.md text eol=lf
+

@@ -1,0 +1,1938 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21 Patch 2" creationDateTime="2026-12-03T15:02:04.4196264" />
+  <contentHeader name="IE497_Proj2PunchTemplate_V04_TeamC.project" modificationDateTime="2026-12-03T14:09:22.0488328">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="Punch" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="state">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="60" />
+              </initialValue>
+            </variable>
+            <variable name="isState60">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="isState50">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="isState40">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="isState30">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="isState20">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="isState10">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="isState0">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <LD>
+            <!--ObjectVersion: LD2-->
+            <leftPowerRail localId="0">
+              <position x="0" y="0" />
+              <connectionPointOut formalParameter="none" />
+            </leftPowerRail>
+            <comment localId="3" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="2">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 1 - Homing</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="5">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>state</expression>
+            </inVariable>
+            <inVariable localId="6">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>60</expression>
+            </inVariable>
+            <block localId="4" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="5" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="6" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>isState60</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="8">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="4" formalParameter="ENO" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState60</variable>
+            </contact>
+            <contact localId="9">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="8" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.punch_up_sensor</variable>
+            </contact>
+            <inVariable localId="11">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>0</expression>
+            </inVariable>
+            <block localId="10" typeName="MOVE">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="9" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="11" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>state</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <comment localId="15" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="14">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 2 - Wait for puck removal</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="17">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>state</expression>
+            </inVariable>
+            <inVariable localId="18">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>50</expression>
+            </inVariable>
+            <block localId="16" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="17" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="18" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>isState50</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="20">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="16" formalParameter="ENO" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState50</variable>
+            </contact>
+            <contact localId="21">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="20" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.io_sensor</variable>
+            </contact>
+            <contact localId="22">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="21" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.Arm_PartTaken</variable>
+            </contact>
+            <inVariable localId="24">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>0</expression>
+            </inVariable>
+            <block localId="23" typeName="MOVE">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="22" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="24" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>state</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <comment localId="28" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="27">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 3 - Puck returned to start</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="30">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>state</expression>
+            </inVariable>
+            <inVariable localId="31">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>40</expression>
+            </inVariable>
+            <block localId="29" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="30" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="31" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>isState40</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="33">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="29" formalParameter="ENO" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState40</variable>
+            </contact>
+            <contact localId="34" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="33" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.io_sensor</variable>
+            </contact>
+            <inVariable localId="36">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>50</expression>
+            </inVariable>
+            <block localId="35" typeName="MOVE">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="34" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="36" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>state</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <comment localId="40" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="39">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 4 - Punch reached upper limit</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="42">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>state</expression>
+            </inVariable>
+            <inVariable localId="43">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>30</expression>
+            </inVariable>
+            <block localId="41" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="42" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="43" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>isState30</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="45">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="41" formalParameter="ENO" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState30</variable>
+            </contact>
+            <contact localId="46">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="45" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.punch_up_sensor</variable>
+            </contact>
+            <inVariable localId="48">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>40</expression>
+            </inVariable>
+            <block localId="47" typeName="MOVE">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="46" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="48" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>state</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <comment localId="52" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="51">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 5 - Punch reached lower limit</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="54">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>state</expression>
+            </inVariable>
+            <inVariable localId="55">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>20</expression>
+            </inVariable>
+            <block localId="53" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="54" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="55" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>isState20</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="57">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="53" formalParameter="ENO" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState20</variable>
+            </contact>
+            <contact localId="58">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="57" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.punch_dn_sensor</variable>
+            </contact>
+            <inVariable localId="60">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>30</expression>
+            </inVariable>
+            <block localId="59" typeName="MOVE">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="58" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="60" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>state</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <comment localId="64" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="63">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 6 - Puck reached punching position</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="66">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>state</expression>
+            </inVariable>
+            <inVariable localId="67">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>10</expression>
+            </inVariable>
+            <block localId="65" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="66" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="67" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>isState10</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="69">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="65" formalParameter="ENO" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState10</variable>
+            </contact>
+            <contact localId="70" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="69" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.end_sensor</variable>
+            </contact>
+            <inVariable localId="72">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>20</expression>
+            </inVariable>
+            <block localId="71" typeName="MOVE">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="70" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="72" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>state</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <comment localId="76" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="75">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 7 - New puck detected</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="78">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>state</expression>
+            </inVariable>
+            <inVariable localId="79">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>0</expression>
+            </inVariable>
+            <block localId="77" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="78" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="79" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>isState0</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="81">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="77" formalParameter="ENO" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState0</variable>
+            </contact>
+            <contact localId="82" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="81" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.io_sensor</variable>
+            </contact>
+            <contact localId="83">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="82" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.punch_up_sensor</variable>
+            </contact>
+            <contact localId="84" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="83" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.Arm_PartTaken</variable>
+            </contact>
+            <inVariable localId="86">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>10</expression>
+            </inVariable>
+            <block localId="85" typeName="MOVE">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="84" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="86" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>state</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <comment localId="90" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="89">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 8 - Belt Forward</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="91">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState10</variable>
+            </contact>
+            <contact localId="92">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="91" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.end_sensor</variable>
+            </contact>
+            <coil localId="93">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="92" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.belt_fwd</variable>
+            </coil>
+            <comment localId="96" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="95">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 9 - Punch Down</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="97">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState20</variable>
+            </contact>
+            <contact localId="98" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="97" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.punch_dn_sensor</variable>
+            </contact>
+            <coil localId="99">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="98" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.punch_dn</variable>
+            </coil>
+            <comment localId="102" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="101">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 10 - Punch Up</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="104">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState60</variable>
+            </contact>
+            <contact localId="105">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState0</variable>
+            </contact>
+            <contact localId="106">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState10</variable>
+            </contact>
+            <contact localId="107">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState30</variable>
+            </contact>
+            <contact localId="108">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState40</variable>
+            </contact>
+            <contact localId="109">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState50</variable>
+            </contact>
+            <contact localId="110" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="104" />
+                <connection refLocalId="105" />
+                <connection refLocalId="106" />
+                <connection refLocalId="107" />
+                <connection refLocalId="108" />
+                <connection refLocalId="109" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.punch_up_sensor</variable>
+            </contact>
+            <coil localId="111">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="110" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.punch_up</variable>
+            </coil>
+            <vendorElement localId="103">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">ParallelBranch</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/ldparallelbranch" handleUnknown="implementation">
+                  <ParallelBranch mode="sce" xmlns="">
+                    <BranchInput>
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                    </BranchInput>
+                    <BranchTrees>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="104" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="105" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="106" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="107" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="108" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="109" />
+                        </connectionPointIn>
+                      </Tree>
+                    </BranchTrees>
+                  </ParallelBranch>
+                </data>
+              </addData>
+            </vendorElement>
+            <comment localId="114" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="113">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 11 - Belt Backward</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="115">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState40</variable>
+            </contact>
+            <contact localId="116">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="115" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.io_sensor</variable>
+            </contact>
+            <coil localId="117">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="116" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.belt_bkw</variable>
+            </coil>
+            <comment localId="120" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="119">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 12 - PackML - Resetting</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="122">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>state</expression>
+            </inVariable>
+            <inVariable localId="123">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>60</expression>
+            </inVariable>
+            <block localId="121" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="122" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="123" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>isState60</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="125">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="121" formalParameter="ENO" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState60</variable>
+            </contact>
+            <inVariable localId="127">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>15</expression>
+            </inVariable>
+            <block localId="126" typeName="MOVE">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="125" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="127" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>Punch_IO.Punch_StationState</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <comment localId="131" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="130">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 13 - PackML - Idle</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="133">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>state</expression>
+            </inVariable>
+            <inVariable localId="134">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>0</expression>
+            </inVariable>
+            <block localId="132" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="133" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="134" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>isState0</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="136">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="132" formalParameter="ENO" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState0</variable>
+            </contact>
+            <inVariable localId="138">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>4</expression>
+            </inVariable>
+            <block localId="137" typeName="MOVE">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="136" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="138" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>Punch_IO.Punch_StationState</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <comment localId="142" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="141">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 14 - PackML Execute</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="145">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>state</expression>
+            </inVariable>
+            <inVariable localId="146">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>10</expression>
+            </inVariable>
+            <block localId="144" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="145" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="146" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>isState10</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="148">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="144" formalParameter="ENO" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState10</variable>
+            </contact>
+            <inVariable localId="150">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>state</expression>
+            </inVariable>
+            <inVariable localId="151">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>20</expression>
+            </inVariable>
+            <block localId="149" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="150" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="151" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>isState20</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="153">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="149" formalParameter="ENO" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState20</variable>
+            </contact>
+            <inVariable localId="155">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>state</expression>
+            </inVariable>
+            <inVariable localId="156">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>30</expression>
+            </inVariable>
+            <block localId="154" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="155" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="156" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>isState30</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="158">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="154" formalParameter="ENO" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState30</variable>
+            </contact>
+            <inVariable localId="160">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>state</expression>
+            </inVariable>
+            <inVariable localId="161">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>40</expression>
+            </inVariable>
+            <block localId="159" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="160" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="161" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>isState40</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="163">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="159" formalParameter="ENO" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState40</variable>
+            </contact>
+            <inVariable localId="165">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>6</expression>
+            </inVariable>
+            <block localId="164" typeName="MOVE">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="148" />
+                    <connection refLocalId="153" />
+                    <connection refLocalId="158" />
+                    <connection refLocalId="163" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="165" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>Punch_IO.Punch_StationState</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <vendorElement localId="143">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">ParallelBranch</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/ldparallelbranch" handleUnknown="implementation">
+                  <ParallelBranch mode="sce" xmlns="">
+                    <BranchInput>
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                    </BranchInput>
+                    <BranchTrees>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="148" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="153" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="158" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="163" />
+                        </connectionPointIn>
+                      </Tree>
+                    </BranchTrees>
+                  </ParallelBranch>
+                </data>
+              </addData>
+            </vendorElement>
+            <comment localId="169" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="168">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 15 - PackML Suspended</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="171">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>state</expression>
+            </inVariable>
+            <inVariable localId="172">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>50</expression>
+            </inVariable>
+            <block localId="170" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="171" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="172" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>isState50</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="174">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="170" formalParameter="ENO" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState50</variable>
+            </contact>
+            <inVariable localId="176">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>5</expression>
+            </inVariable>
+            <block localId="175" typeName="MOVE">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="174" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="176" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="ENO">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointOut>
+                    <expression>Punch_IO.Punch_StationState</expression>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <comment localId="180" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="179">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 16 - Punch_DnReady</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="181">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState0</variable>
+            </contact>
+            <contact localId="182">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="181" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.io_sensor</variable>
+            </contact>
+            <contact localId="183">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="182" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.punch_up_sensor</variable>
+            </contact>
+            <contact localId="184" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="183" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.Arm_PartTaken</variable>
+            </contact>
+            <coil localId="185">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="184" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.Punch_DnReady</variable>
+            </coil>
+            <comment localId="188" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="187">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Network 17 - Punch_PartAvailable</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="189">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>isState50</variable>
+            </contact>
+            <coil localId="190">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="189" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Punch_IO.Punch_PartAvailable</variable>
+            </coil>
+            <rightPowerRail localId="2147483647">
+              <position x="0" y="0" />
+              <connectionPointIn />
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>7dc6c885-4d3e-4bf8-be71-1116ac18c1ad</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/globalvars" handleUnknown="implementation">
+      <globalVars name="Punch_IO">
+        <variable name="belt_fwd">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move conveyor forward</xhtml>
+          </documentation>
+        </variable>
+        <variable name="belt_bkw">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move conveyor backward</xhtml>
+          </documentation>
+        </variable>
+        <variable name="punch_up">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raise punch</xhtml>
+          </documentation>
+        </variable>
+        <variable name="punch_dn">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lower punch</xhtml>
+          </documentation>
+        </variable>
+        <variable name="io_sensor">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> FALSE = puck detected at belt start</xhtml>
+          </documentation>
+        </variable>
+        <variable name="end_sensor">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> FALSE = puck detected at punching position</xhtml>
+          </documentation>
+        </variable>
+        <variable name="punch_up_sensor">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE = punch at upper limit</xhtml>
+          </documentation>
+        </variable>
+        <variable name="punch_dn_sensor">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE = punch at lower limit</xhtml>
+          </documentation>
+        </variable>
+        <variable name="Punch_testWrite">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test variable written by punch</xhtml>
+          </documentation>
+        </variable>
+        <variable name="Punch_testRead">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test variable read by punch</xhtml>
+          </documentation>
+        </variable>
+        <variable name="Punch_StationState">
+          <type>
+            <INT />
+          </type>
+          <initialValue>
+            <simpleValue value="15" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 15=Resetting, 4=Idle, 6=Execute, 5=Suspended</xhtml>
+          </documentation>
+        </variable>
+        <variable name="Punch_DnReady">
+          <type>
+            <BOOL />
+          </type>
+          <initialValue>
+            <simpleValue value="FALSE" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Ready to accept a new puck</xhtml>
+          </documentation>
+        </variable>
+        <variable name="Punch_PartAvailable">
+          <type>
+            <BOOL />
+          </type>
+          <initialValue>
+            <simpleValue value="FALSE" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Punched puck ready for arm pickup</xhtml>
+          </documentation>
+        </variable>
+        <variable name="Arm_PartTaken">
+          <type>
+            <BOOL />
+          </type>
+          <initialValue>
+            <simpleValue value="FALSE" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Arm confirms pickup and is clear</xhtml>
+          </documentation>
+        </variable>
+        <variable name="Arm_StationState">
+          <type>
+            <INT />
+          </type>
+          <initialValue>
+            <simpleValue value="15" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Current PackML state of robot arm</xhtml>
+          </documentation>
+        </variable>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>d1edc42c-e017-4428-a63f-3d679b99013b</ObjectId>
+          </data>
+        </addData>
+      </globalVars>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="Punch" ObjectId="7dc6c885-4d3e-4bf8-be71-1116ac18c1ad" />
+        <Object Name="Punch_IO" ObjectId="d1edc42c-e017-4428-a63f-3d679b99013b" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

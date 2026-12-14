@@ -1,0 +1,1056 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21 Patch 2" creationDateTime="2026-12-03T15:04:08.2633834" />
+  <contentHeader name="IE497_Proj2SorterTemplate_V04_Part2.project" modificationDateTime="2026-12-03T14:55:46.7178442">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="Sorter" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="R_value">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="W_value">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="B_value">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Counter">
+              <type>
+                <derived name="CTU" />
+              </type>
+            </variable>
+            <variable name="Current">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="StopWatch">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="Color_Pause">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Count_Color">
+              <type>
+                <derived name="CTU" />
+              </type>
+            </variable>
+            <variable name="Sort_Initial_Count">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="Second_Phase">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <LD>
+            <!--ObjectVersion: LD2-->
+            <leftPowerRail localId="0">
+              <position x="0" y="0" />
+              <connectionPointOut formalParameter="none" />
+            </leftPowerRail>
+            <comment localId="7" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Example IO (replace)</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="6">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Your sorter code here!</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="8">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.Sort_DnReady</variable>
+            </contact>
+            <contact localId="9">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="8" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.Arm_PartAvailable</variable>
+            </contact>
+            <contact localId="10" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="9" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.photo_input</variable>
+            </contact>
+            <coil localId="12" storage="set">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="10" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.sort_belt</variable>
+            </coil>
+            <coil localId="13" storage="reset">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="10" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">While False, it ready that the </xhtml>
+              </documentation>
+              <variable>Sort_IO.Sort_DnReady</variable>
+            </coil>
+            <comment localId="16" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="15">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <coil localId="17">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.compressor</variable>
+            </coil>
+            <comment localId="20" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="19">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="21">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.encoder</variable>
+            </contact>
+            <inVariable localId="23" negated="true">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>Sort_IO.photo_input</expression>
+            </inVariable>
+            <block localId="22" typeName="CTU" instanceName="Count_Color">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="CU">
+                  <connectionPointIn>
+                    <connection refLocalId="21" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="RESET">
+                  <connectionPointIn>
+                    <connection refLocalId="23" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="CV">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType xmlns="">functionblock</CallType>
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="24">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="22" formalParameter="CV" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <expression>Sort_Initial_Count</expression>
+            </outVariable>
+            <comment localId="27" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="26">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="28">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_Initial_Count = 2</variable>
+            </contact>
+            <coil localId="30" storage="reset">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="28" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.sort_belt</variable>
+            </coil>
+            <coil localId="31">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="28" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Color_Pause</variable>
+            </coil>
+            <comment localId="34" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="33">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="35">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Color_Pause</variable>
+            </contact>
+            <inVariable localId="37">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>T#2s</expression>
+            </inVariable>
+            <block localId="36" typeName="TON" instanceName="StopWatch">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="IN">
+                  <connectionPointIn>
+                    <connection refLocalId="35" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="PT">
+                  <connectionPointIn>
+                    <connection refLocalId="37" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Q">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType xmlns="">functionblock</CallType>
+                </data>
+              </addData>
+            </block>
+            <coil localId="38" storage="set">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="36" formalParameter="Q" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.sort_belt</variable>
+            </coil>
+            <comment localId="41" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="40">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="42">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.color_sensor &gt; 6950</variable>
+            </contact>
+            <contact localId="43">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="42" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.color_sensor &lt; 7350</variable>
+            </contact>
+            <coil localId="44" storage="set">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="43" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B_value</variable>
+            </coil>
+            <comment localId="47" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="46">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="48">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.color_sensor &gt; 3200</variable>
+            </contact>
+            <contact localId="49">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="48" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.color_sensor &lt; 6200</variable>
+            </contact>
+            <coil localId="50" storage="set">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="49" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>W_value</variable>
+            </coil>
+            <comment localId="53" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="52">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="54">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.color_sensor &gt; 6300</variable>
+            </contact>
+            <contact localId="55">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="54" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.color_sensor &lt; 6900</variable>
+            </contact>
+            <coil localId="56" storage="set">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="55" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>R_value</variable>
+            </coil>
+            <comment localId="59" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="58">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="61" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.photo_white</variable>
+            </contact>
+            <contact localId="62" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.photo_red</variable>
+            </contact>
+            <contact localId="63" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.photo_blue</variable>
+            </contact>
+            <coil localId="65" storage="reset">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="61" />
+                <connection refLocalId="62" />
+                <connection refLocalId="63" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.sort_belt</variable>
+            </coil>
+            <coil localId="66" storage="reset">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="61" />
+                <connection refLocalId="62" />
+                <connection refLocalId="63" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.blue_piston</variable>
+            </coil>
+            <coil localId="67" storage="reset">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="61" />
+                <connection refLocalId="62" />
+                <connection refLocalId="63" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.red_piston</variable>
+            </coil>
+            <coil localId="68" storage="reset">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="61" />
+                <connection refLocalId="62" />
+                <connection refLocalId="63" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.white_piston</variable>
+            </coil>
+            <coil localId="69">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="61" />
+                <connection refLocalId="62" />
+                <connection refLocalId="63" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Tell Arm that a part is finished in the waiting shute</xhtml>
+              </documentation>
+              <variable>Sort_IO.Sort_PartAvaiable</variable>
+            </coil>
+            <vendorElement localId="60">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">ParallelBranch</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/ldparallelbranch" handleUnknown="implementation">
+                  <ParallelBranch mode="sce" xmlns="">
+                    <BranchInput>
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                    </BranchInput>
+                    <BranchTrees>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="61" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="62" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="63" />
+                        </connectionPointIn>
+                      </Tree>
+                    </BranchTrees>
+                  </ParallelBranch>
+                </data>
+              </addData>
+            </vendorElement>
+            <comment localId="72" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="71">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="73">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.encoder</variable>
+            </contact>
+            <inVariable localId="75" negated="true">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>Sort_IO.photo_presort</expression>
+            </inVariable>
+            <block localId="74" typeName="CTU" instanceName="Counter">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="CU">
+                  <connectionPointIn>
+                    <connection refLocalId="73" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="RESET">
+                  <connectionPointIn>
+                    <connection refLocalId="75" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="CV">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType xmlns="">functionblock</CallType>
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="76">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="74" formalParameter="CV" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <expression>Current</expression>
+            </outVariable>
+            <comment localId="79" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="78">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="80">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.photo_input</variable>
+            </contact>
+            <coil localId="81" storage="set">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="80" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Second_Phase</variable>
+            </coil>
+            <comment localId="84" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="83">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="85">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B_value</variable>
+            </contact>
+            <contact localId="86">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="85" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Current = 4</variable>
+            </contact>
+            <coil localId="88" storage="set">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="86" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.blue_piston</variable>
+            </coil>
+            <coil localId="89" storage="reset">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="86" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B_value</variable>
+            </coil>
+            <comment localId="92" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="91">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="93">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>R_value</variable>
+            </contact>
+            <contact localId="94">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="93" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Current = 2</variable>
+            </contact>
+            <coil localId="96" storage="set">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="94" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.red_piston</variable>
+            </coil>
+            <coil localId="97" storage="reset">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="94" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>R_value</variable>
+            </coil>
+            <comment localId="100" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="99">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="101">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>W_value</variable>
+            </contact>
+            <contact localId="102">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="101" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Current = 1</variable>
+            </contact>
+            <coil localId="104" storage="set">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="102" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.white_piston</variable>
+            </coil>
+            <coil localId="105" storage="reset">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="102" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>W_value</variable>
+            </coil>
+            <comment localId="108" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="107">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="109">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.sort_belt</variable>
+            </contact>
+            <coil localId="110">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="109" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Tells the Global Variables that the Sorting machine is runing</xhtml>
+              </documentation>
+              <variable>Sort_IO.Sort_Execute</variable>
+            </coil>
+            <comment localId="113" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="112">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="114" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.Sort_PartAvaiable</variable>
+            </contact>
+            <contact localId="115" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="114" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Sort_IO.Sort_Execute</variable>
+            </contact>
+            <coil localId="116" storage="set">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="115" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Tells the Arm the Sorting machine is done with operations and can recieve new puck</xhtml>
+              </documentation>
+              <variable>Sort_IO.Sort_DnReady</variable>
+            </coil>
+            <rightPowerRail localId="2147483647">
+              <position x="0" y="0" />
+              <connectionPointIn />
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>a926e6e7-3dde-45e1-93ba-461215fecbd6</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/globalvars" handleUnknown="implementation">
+      <globalVars name="Sort_IO">
+        <variable name="sort_belt">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="compressor">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="white_piston">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="red_piston">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="blue_piston">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="encoder">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="photo_input">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="photo_presort">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="photo_white">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="photo_red">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="photo_blue">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="color_sensor">
+          <type>
+            <UINT />
+          </type>
+        </variable>
+        <variable name="Sort_testRead">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test variable read by sort</xhtml>
+          </documentation>
+        </variable>
+        <variable name="Sort_test_write">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test variable written by sort</xhtml>
+          </documentation>
+        </variable>
+        <variable name="Sort_DnReady">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="Sort_PartAvaiable">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="Sort_Execute">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="Arm_IO">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="Arm_PartAvailable">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>b6197699-21eb-4752-97d6-2c40dfba7c55</ObjectId>
+          </data>
+        </addData>
+      </globalVars>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="Sort_IO" ObjectId="b6197699-21eb-4752-97d6-2c40dfba7c55" />
+        <Object Name="Sorter" ObjectId="a926e6e7-3dde-45e1-93ba-461215fecbd6" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
